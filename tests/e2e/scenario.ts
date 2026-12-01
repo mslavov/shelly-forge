@@ -21,7 +21,7 @@ function source(marker: string): string {
     return `const state = Shelly as typeof Shelly & { e2eCounter: number; e2eMarker: string };
 state.e2eCounter = 0;
 state.e2eMarker = ${JSON.stringify(marker)};
-print(state.e2eMarker + ' start');
+print(\`\${state.e2eMarker} start\`);
 function tick(): void {
     state.e2eCounter++;
     print(state.e2eMarker + ' counter ' + state.e2eCounter);

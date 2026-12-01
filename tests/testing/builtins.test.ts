@@ -31,7 +31,7 @@ const expressions = [
         'flat()', 'flatMap(function (x) { return [x]; })', 'includes(1)', 'fill(0)', 'copyWithin(0)',
         'entries()', 'keys()', 'values()'].map(call => `[1].${call}`),
     'Array.from([1])', 'Array.of(1)', 'Array.fromAsync([1])',
-    ...['startsWith("a")', 'endsWith("a")', 'includes("a")', 'padStart(2)', 'padEnd(2)', 'repeat(2)',
+    ...['concat("b")', 'startsWith("a")', 'endsWith("a")', 'includes("a")', 'padStart(2)', 'padEnd(2)', 'repeat(2)',
         'codePointAt(0)', 'normalize()', 'trimStart()', 'trimEnd()', 'trimLeft()', 'trimRight()',
         'matchAll(/a/g)', 'replaceAll("a", "b")', 'isWellFormed()', 'toWellFormed()'].map(call => `"a".${call}`),
     'String.fromCodePoint(65)', 'String.raw({raw: ["a"]})',

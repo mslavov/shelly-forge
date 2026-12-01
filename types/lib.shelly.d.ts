@@ -142,7 +142,6 @@ interface String {
     toString(): string;
     charAt(pos: number): string;
     charCodeAt(index: number): number;
-    concat(...strings: string[]): string;
     indexOf(searchString: string, position?: number): number;
     lastIndexOf(searchString: string, position?: number): number;
     localeCompare(that: string): number;

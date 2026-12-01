@@ -5,7 +5,7 @@ export const UNSUPPORTED_BUILTINS = {
     'Array.prototype': [...UNSUPPORTED_ARRAY_METHODS, 'at', 'findLast', 'findLastIndex', 'toReversed', 'toSorted', 'toSpliced', 'with'],
     Array: ['from', 'of', 'fromAsync'],
     'String.prototype': [
-        'startsWith', 'endsWith', 'includes', 'padStart', 'padEnd', 'repeat', 'codePointAt', 'normalize',
+        'concat', 'startsWith', 'endsWith', 'includes', 'padStart', 'padEnd', 'repeat', 'codePointAt', 'normalize',
         'trimStart', 'trimEnd', 'trimLeft', 'trimRight', 'matchAll', 'replaceAll', 'isWellFormed', 'toWellFormed',
     ],
     String: ['fromCodePoint', 'raw'],

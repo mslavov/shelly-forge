@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-01
+
+### Fixed
+
+- Lower template literals to `+` string joins instead of `String.prototype.concat`, which Shelly firmware does not implement. Remove `concat` from the device `String` typings and from the strict simulator so direct calls fail before deployment. ([#7](https://github.com/mslavov/shelly-forge/issues/7))
+
 ### Added
 
 - Add a skills-first framework site and architecture page on GitHub Pages, with a separate deployment workflow.

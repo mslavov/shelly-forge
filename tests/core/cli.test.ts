@@ -40,7 +40,7 @@ test('help and version succeed without creating files', async () => {
     expect(help.stderr).toBe('');
     for (const name of Object.keys(commandOptions)) expect(help.stdout).toContain(name);
     const version = await runCli(['--version'], { cwd: dir });
-    expect(version).toEqual({ stdout: '0.4.0\n', stderr: '', exitCode: 0 });
+    expect(version).toEqual({ stdout: '0.4.1\n', stderr: '', exitCode: 0 });
     expect(await readdir(dir)).toEqual([]);
 });
 

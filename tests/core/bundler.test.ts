@@ -27,6 +27,22 @@ test.each([true, false])('bundles imports into an ES5 UTF-8 IIFE with minify=%s'
     expect(await readdir(dir)).toEqual(['src']);
 });
 
+test.each([true, false])('lowers template literals to string joins without String.prototype.concat (minify=%s)', async minify => {
+    const { dir } = await createTempProject({
+        'script.ts': [
+            'const on = true, reason = 1, nested = { a: 2 };',
+            'const tag = (parts: TemplateStringsArray, ...values: unknown[]) => parts.length + ":" + values.join(",");',
+            'print(`Heater ${on ? "ON" : "OFF"}: ${reason}`, `${reason}${reason}`, `${1 + 2}x`, `n${`inner ${reason}`}`, `${(reason, 3)}`, `b ${nested.a}`);',
+            'print(tag`x${`y${reason}`}z`);',
+        ].join('\n'),
+    });
+    const { code } = await bundleScript({ projectDir: dir, entry: 'script.ts', minify, env: {} });
+    expect(code).not.toContain('concat');
+    const runtime = createShellyRuntime();
+    runtime.load(code);
+    expect(runtime.logs).toEqual(['Heater ON: 1 11 3x ninner 1 3 b 2', '2:y1']);
+});
+
 test('inlines only public environment variables and reports their names', async () => {
     const { dir } = await createTempProject({ 'script.ts': 'print(process.env.SHELLY_PUBLIC_NAME, process.env.SHELLY_PUBLIC_EMPTY, process.env.PRIVATE_SECRET);' });
     const { code, publicEnv } = await bundleScript({ projectDir: dir, entry: 'script.ts', env: { PRIVATE_SECRET: 'must-not-inline', SHELLY_PUBLIC_NAME: 'café', SHELLY_PUBLIC_EMPTY: '' } });

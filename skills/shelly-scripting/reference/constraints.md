@@ -80,8 +80,9 @@ type for build-time public values. There is no on-device environment lookup.
 Use `Shelly.call("HTTP.GET", ...)` or `HTTP.POST` for outgoing HTTP, and `Timer.set`
 for scheduled work. Do not use `eval` or construct functions from strings.
 
-The replacement library also omits modern built-ins such as
-`String.prototype.startsWith`, `endsWith`, `includes`, and `padStart`;
+The replacement library also omits `String.prototype.concat`, which the device
+lacks, and modern built-ins such as `String.prototype.startsWith`, `endsWith`,
+`includes`, and `padStart`;
 `Object.assign`, `Object.entries`, and `Object.values`; `Array.from` and `Array.of`;
 `Number.isInteger`, `Number.isNaN`, and `Number.isFinite`; and `Math.trunc`. Use
 the declared operations, such as `indexOf`, indexed loops, global `isFinite`,

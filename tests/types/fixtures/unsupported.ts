@@ -104,6 +104,8 @@ new WeakSet();
 process.cwd();
 // @ts-expect-error A build-time environment value can be absent.
 const requiredEnv: string = process.env.SHELLY_PUBLIC_MISSING;
+// @ts-expect-error Shelly strings do not implement concat.
+'a'.concat('b');
 // @ts-expect-error Shelly string byte access returns a number.
 const character: string = 'abc'.at(0);
 // @ts-expect-error A known RPC method must not fall through to the untyped overload.
