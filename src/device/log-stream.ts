@@ -1,4 +1,5 @@
 import WebSocket, { type RawData } from 'ws';
+import { timeoutSignal } from '../core/abort.js';
 import type { DeviceTarget } from '../core/config.js';
 import { ForgeError } from '../core/errors.js';
 import { parseDeviceUrl } from '../core/hosts.js';
@@ -82,7 +83,7 @@ async function authorization(target: DeviceTarget, url: URL, signal: AbortSignal
         let response: Response;
         try {
             response = await fetch(url, {
-                signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+                signal: AbortSignal.any([signal, timeoutSignal(5000)]),
                 redirect: 'error',
             });
         } catch {

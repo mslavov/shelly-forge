@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - Lower template literals to `+` string joins instead of `String.prototype.concat`, which Shelly firmware does not implement. Remove `concat` from the device `String` typings and from the strict simulator so direct calls fail before deployment. ([#7](https://github.com/mslavov/shelly-forge/issues/7))
+- Keep RPC, log authentication, and deploy verification timeouts working on Node.js 22.12, where garbage collection could drop an `AbortSignal.timeout()` combined through `AbortSignal.any()`. Discovery no longer waits past its two-second probe limit for an unresponsive device.
 
 ### Added
 

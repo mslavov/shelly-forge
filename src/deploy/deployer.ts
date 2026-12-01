@@ -1,5 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import type { BuiltScript } from '../build/build-project.js';
+import { timeoutSignal } from '../core/abort.js';
 import type { CommandContext } from '../core/command.js';
 import { validateSelectedTargets, type DeviceTarget, type ProjectConfig } from '../core/config.js';
 import { ForgeError, toForgeError } from '../core/errors.js';
@@ -52,7 +53,7 @@ async function verifyRunning(ctx: CommandContext, device: DeployDevice, id: numb
     const now = options.now ?? (() => performance.now());
     const sleep = options.sleep ?? ((ms, signal) => delay(ms, undefined, { signal }));
     const deadline = now() + timeoutMs;
-    const signal = AbortSignal.any([ctx.signal, AbortSignal.timeout(timeoutMs)]);
+    const signal = AbortSignal.any([ctx.signal, timeoutSignal(timeoutMs)]);
     device.verificationSignal = signal;
     let status: DeviceScriptStatus | undefined;
     let healthyPolls = 0;

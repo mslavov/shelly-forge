@@ -1,4 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
+import { timeoutSignal } from '../core/abort.js';
 import type { DeviceTarget } from '../core/config.js';
 import { ForgeError } from '../core/errors.js';
 import { parseDeviceUrl } from '../core/hosts.js';
@@ -122,7 +123,7 @@ export class RpcClient {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body,
-                signal: AbortSignal.timeout(timeoutMs),
+                signal: timeoutSignal(timeoutMs),
                 redirect: 'error',
             });
         } catch (error) {
